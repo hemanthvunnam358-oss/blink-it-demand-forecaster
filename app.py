@@ -140,7 +140,7 @@ products = sorted(raw["product"].astype(str).unique())
 if selected_store not in stores: selected_store = stores[0]
 if selected_product not in products: selected_product = products[0]
 
-series = raw[(raw.store.astype(str)==selected_store) & (raw.product.astype(str)==selected_product)].copy()
+series = raw[(raw["store"].astype(str) == selected_store) & (raw["product"].astype(str) == selected_product)].copy()
 series = series.groupby("date", as_index=False).agg(units_sold=("units_sold","sum"), closing_stock=("closing_stock","sum"))
 series = series.sort_values("date")
 
